@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ShopiBot</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      background: #0d0d0d;
+      color: white;
+      font-family: Arial;
+      padding: 15px;
+    }
+    .card {
+      background: #1a1a1a;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #ffffff;
+      color: black;
+      border: none;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>🛒 ShopiBot</h2>
+
+<div class="card">
+  <h3>Product A</h3>
+  <p>₱499</p>
+  <button onclick="order('Product A', 499)">ORDER</button>
+</div>
+
+<div id="checkout" style="display:none;">
+  <h3>Checkout</h3>
+  <p id="summary"></p>
+  <input type="text" id="name" placeholder="Your Name">
+  <button onclick="submitOrder()">SUBMIT ORDER</button>
+</div>
+
+<script>
+let selectedProduct = "";
+let selectedPrice = 0;
+
+function order(product, price) {
+  selectedProduct = product;
+  selectedPrice = price;
+
+  document.getElementById("checkout").style.display = "block";
+  document.getElementById("summary").innerText =
+    product + " - ₱" + price;
+}
+
+function submitOrder() {
+  const name = document.getElementById("name").value;
+
+  Telegram.WebApp.sendData(JSON.stringify({
+    product: selectedProduct,
+    price: selectedPrice,
+    name: name
+  }));
+
+  alert("Order submitted!");
+}
+</script>
+
+</body>
+</html>
